@@ -1,0 +1,62 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 主图标深蓝渐变 -->
+    <linearGradient id="tileBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0E2748"/>
+      <stop offset="100%" stop-color="#072042"/>
+    </linearGradient>
+
+    <!-- 顶部大圆高光 -->
+    <radialGradient id="topGlow" cx="50%" cy="8%" r="70%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- 中心轻微光晕 -->
+    <radialGradient id="centerGlow" cx="50%" cy="38%" r="48%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- 金属金色 -->
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D8B676"/>
+      <stop offset="100%" stop-color="#B98A3A"/>
+    </linearGradient>
+
+    <!-- 整个画布即为圆角方块，裁切所有内容 -->
+    <clipPath id="tileClip">
+      <rect x="0" y="0" width="512" height="512" rx="128" ry="128" />
+    </clipPath>
+  </defs>
+
+  <!-- 所有内容都限制在 0~512 的圆角方内，没有任何周边区域 -->
+  <g clip-path="url(#tileClip)">
+    <!-- 深蓝圆角方底块（充满整个画布） -->
+    <rect x="0" y="0" width="512" height="512" rx="128" ry="128" fill="url(#tileBlue)" />
+
+    <!-- 顶部大圆高光 -->
+    <circle cx="256" cy="80" r="260" fill="url(#topGlow)" />
+
+    <!-- 中心柔光 -->
+    <circle cx="256" cy="230" r="230" fill="url(#centerGlow)" />
+
+    <!-- 白色 U / H 结构 -->
+    <g fill="none" stroke="#F9FAFB" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M170 110
+               L170 290
+               Q170 350 206 384
+               Q242 418 292 418
+               L320 418"
+            stroke-width="24" />
+      <path d="M256 110 L256 400" stroke-width="24" />
+      <path d="M342 110 L342 400" stroke-width="24" />
+    </g>
+
+    <!-- 金色斜线 -->
+    <g stroke="url(#gold)" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="192" y1="260" x2="332" y2="204" stroke-width="18" />
+      <circle cx="332" cy="204" r="12" fill="url(#gold)" />
+    </g>
+  </g>
+</svg>
