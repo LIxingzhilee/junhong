@@ -1,0 +1,1822 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="junhong-logo.svg" type="image/svg+xml" />
+  <title>无锡骏弘企业管理咨询有限公司 · 江苏区域专业药品代理商</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="无锡骏弘企业管理咨询有限公司，专注江苏区域的皮肤外用药品代理及学术推广，目前聚焦甲硝唑凝胶、联苯苄唑溶液、阿达帕林凝胶、吡美莫司乳膏四大产品线，为终端药店与医疗机构提供合规、高效的市场服务。" />
+  <style>
+    /* ============ 全局基础样式 ============ */
+    :root {
+      --bg-deep: #f3f4f6;
+      --bg-dark: #ffffff;
+      --bg-section: #f9fafb;
+      --primary: #2563eb;
+      --primary-soft: #60a5fa;
+      --text-main: #111827;
+      --text-sub: #6b7280;
+      --border-soft: rgba(148, 163, 184, 0.35);
+      --card-bg: #ffffff;
+      --shadow-soft: 0 14px 30px rgba(15, 23, 42, 0.08);
+      --max-width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--text-main);
+      background: #f3f4f6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .page {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(191, 219, 254, 0.7), transparent 60%),
+        radial-gradient(circle at 90% 0, rgba(224, 242, 254, 0.7), transparent 55%),
+        linear-gradient(180deg, #eff6ff 0%, #f9fafb 40%, #ffffff 100%);
+      color: var(--text-main);
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ============ 顶部导航 ============ */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(18px);
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid rgba(209, 213, 219, 0.8);
+      transform: translateY(0);
+      transition: transform 0.25s ease;
+    }
+
+    .navbar.navbar-hidden {
+      transform: translateY(-100%);
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 20px rgba(15, 23, 42, 0.15);
+    }
+
+    .logo-mark img {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .logo-text-main {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+    }
+
+    .logo-text-sub {
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--text-sub);
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 14px;
+    }
+
+    .nav-links a {
+      position: relative;
+      color: #111827;
+      padding-bottom: 4px;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 2px;
+      width: 0;
+      background: linear-gradient(90deg, #ffb400, #ffd56b);
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-main);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(251, 191, 36, 0.8);
+      font-size: 13px;
+      color: #0f172a;
+      background: linear-gradient(135deg, #fde68a, #fbbf24);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .lang-switch {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: 24px;
+      font-size: 12px;
+      color: #6b7280;
+    }
+
+    .lang-switch button {
+      border: none;
+      background: transparent;
+      padding: 2px 6px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 12px;
+      color: inherit;
+    }
+
+    .lang-switch button.active {
+      background: rgba(37, 99, 235, 0.08);
+      color: #1d4ed8;
+      font-weight: 600;
+    }
+
+    .nav-cta:hover {
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .nav-toggle {
+      display: none;
+      width: 26px;
+      height: 26px;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .nav-toggle span {
+      height: 2px;
+      width: 100%;
+      background: #e4ebff;
+      border-radius: 999px;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    /* ============ 顶部 Hero 区域 ============ */
+    .hero {
+      padding: 96px 0 72px;
+      background:
+        linear-gradient(180deg, rgba(15, 23, 42, 0.35), rgba(15, 23, 42, 0.65)),
+        url("首页背景.jpg") center/cover no-repeat;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.55);
+      color: #f9fafb;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1.4fr 1.1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(239, 246, 255, 0.9);
+      border: 1px solid rgba(191, 219, 254, 1);
+      font-size: 11px;
+      color: #1d4ed8;
+      margin-bottom: 16px;
+    }
+
+    .hero-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #2dd4bf;
+      box-shadow: 0 0 12px rgba(45, 212, 191, 0.8);
+    }
+
+    .hero-title {
+      font-size: 36px;
+      line-height: 1.25;
+      letter-spacing: 1px;
+      margin-bottom: 18px;
+    }
+
+    .hero-title span {
+      color: var(--primary-soft);
+    }
+
+    .hero-subtitle {
+      font-size: 14px;
+      line-height: 1.9;
+      color: #e5e7eb;
+      max-width: 520px;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 26px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      color: #eff6ff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(37, 99, 235, 0.35);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-ghost {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: #ffffff;
+      color: #1f2937;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover {
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    .hero-tags {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      color: var(--text-sub);
+    }
+
+    .hero-tags span {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 23, 42, 0.6);
+      background: rgba(15, 23, 42, 0.92);
+      color: #e5e7eb;
+    }
+
+    .hero-right {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-card {
+      width: 100%;
+      max-width: 420px;
+      border-radius: 22px;
+      background: #ffffff;
+      border: 1px solid rgba(209, 213, 219, 0.9);
+      box-shadow: var(--shadow-soft);
+      padding: 20px 20px 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -30%;
+      opacity: 0.16;
+      background-image: radial-gradient(circle at 0 0, #ffffff 0, transparent 65%),
+        radial-gradient(circle at 100% 100%, #ffb400 0, transparent 70%);
+      mix-blend-mode: screen;
+    }
+
+    .hero-card-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .hero-card-title {
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+
+    .hero-card-label {
+      font-size: 10px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(5, 13, 42, 0.9);
+      color: #f9fafb;
+      font-weight: 600;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+      font-size: 11px;
+    }
+
+    .hero-stat-label {
+      color: var(--text-sub);
+      margin-bottom: 6px;
+    }
+
+    .hero-stat-value {
+      font-size: 16px;
+      font-weight: 700;
+      color: #111827;
+      text-shadow: 0 0 4px rgba(255, 255, 255, 0.9);
+    }
+
+    .hero-stat-unit {
+      font-size: 11px;
+      margin-left: 2px;
+      color: var(--text-sub);
+    }
+
+    .hero-stat-tag {
+      font-size: 10px;
+      color: #4ade80;
+      background: rgba(22, 163, 74, 0.15);
+      padding: 2px 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(34, 197, 94, 0.6);
+      display: inline-block;
+      margin-top: 4px;
+    }
+
+    .hero-timeline {
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: radial-gradient(circle at 0 0, rgba(59, 130, 246, 0.3), transparent 60%),
+        radial-gradient(circle at 100% 100%, rgba(255, 180, 0, 0.35), transparent 65%),
+        rgba(3, 11, 42, 0.98);
+      padding: 12px 14px;
+      font-size: 11px;
+    }
+
+    .hero-timeline-row {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+
+    .hero-timeline-year {
+      width: 52px;
+      color: #9ca3af;
+    }
+
+    .hero-timeline-text {
+      flex: 1;
+      color: #e5f0ff;
+      line-height: 1.7;
+    }
+
+    .hero-timeline:last-child {
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-timeline-badge {
+      font-size: 10px;
+      color: #bbf7d0;
+    }
+
+    .hero-timeline-btn {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      background: rgba(8, 47, 73, 0.9);
+      color: #e5f0ff;
+      cursor: pointer;
+    }
+
+    /* ============ 公共区块样式 ============ */
+    section {
+      scroll-margin-top: 80px;
+    }
+
+    .section {
+      padding: 52px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .section-eyebrow {
+      font-size: 11px;
+      color: var(--text-sub);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .section-desc {
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: 13px;
+      color: var(--text-sub);
+      line-height: 1.9;
+    }
+
+    /* ============ 公司介绍 ============ */
+    .about {
+      background: #ffffff;
+      border-top: 1px solid rgba(229, 231, 235, 1);
+      border-bottom: 1px solid rgba(229, 231, 235, 1);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .about-text {
+      font-size: 13px;
+      color: var(--text-sub);
+      line-height: 1.9;
+    }
+
+    .about-text p + p {
+      margin-top: 12px;
+    }
+
+    .about-keywords {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 11px;
+    }
+
+    .about-keywords span {
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(191, 219, 254, 1);
+      color: #1d4ed8;
+      background: rgba(239, 246, 255, 0.9);
+    }
+
+    .about-facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .about-card {
+      border-radius: 14px;
+      background: #ffffff;
+      border: 1px solid rgba(209, 213, 219, 0.9);
+      padding: 12px 14px;
+      font-size: 11px;
+      color: var(--text-sub);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.04);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .about-card:hover {
+      transform: translateY(-4px) scale(1.01);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+      border-color: rgba(59, 130, 246, 0.6);
+    }
+
+    .about-card-label {
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #a5b4fc;
+    }
+
+    .about-card-value {
+      font-size: 18px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 6px;
+    }
+
+    /* ============ 核心业务 ============ */
+    .business {
+      background: #f9fafb;
+      border-bottom: 1px solid rgba(229, 231, 235, 1);
+    }
+
+    .business-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .business-card {
+      border-radius: 18px;
+      background: var(--card-bg);
+      border: 1px solid rgba(209, 213, 219, 0.9);
+      padding: 16px 16px 18px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .business-card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at 0 0, rgba(59, 130, 246, 0.3), transparent 55%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .business-card:hover::before {
+      opacity: 1;
+      transform: scale(1.02);
+    }
+
+    .business-card:hover {
+      transform: translateY(-4px) scale(1.01);
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.18);
+      border-color: rgba(59, 130, 246, 0.6);
+    }
+
+    .product-media {
+      margin: -4px -4px 10px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .product-media img {
+      width: 100%;
+      height: 140px;
+      object-fit: contain;
+      background: radial-gradient(circle at 50% 0, #ffffff, #e5e7eb);
+    }
+
+    .business-tag {
+      font-size: 10px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.65);
+      color: #c7d2fe;
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+
+    .business-title {
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
+    .business-desc {
+      font-size: 12px;
+      color: var(--text-sub);
+      line-height: 1.9;
+      margin-bottom: 10px;
+    }
+
+    .business-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: #9ca3af;
+    }
+
+    .business-pill {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      font-size: 10px;
+      color: #e5e7eb;
+    }
+
+    /* ============ 亮点与流程 ============ */
+    .highlights {
+      background: #ffffff;
+      border-top: 1px solid rgba(229, 231, 235, 1);
+      border-bottom: 1px solid rgba(229, 231, 235, 1);
+    }
+
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .highlight-card {
+      border-radius: 18px;
+      background: #ffffff;
+      border: 1px solid rgba(209, 213, 219, 0.9);
+      padding: 16px 16px 18px;
+      font-size: 13px;
+      color: var(--text-sub);
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .highlight-card:hover {
+      transform: translateY(-4px) scale(1.01);
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.18);
+      border-color: rgba(59, 130, 246, 0.6);
+    }
+
+    .highlight-title {
+      font-size: 15px;
+      margin-bottom: 6px;
+      color: #111827;
+    }
+
+    .highlight-tag {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #93c5fd;
+      margin-bottom: 6px;
+    }
+
+    .workflow {
+      background: #f9fafb;
+      border-bottom: 1px solid rgba(229, 231, 235, 1);
+    }
+
+    .workflow-steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .workflow-step {
+      border-radius: 14px;
+      background: #ffffff;
+      border: 1px solid rgba(209, 213, 219, 0.9);
+      padding: 14px 12px 12px;
+      position: relative;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.04);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .workflow-step:hover {
+      transform: translateY(-4px) scale(1.01);
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.18);
+      border-color: rgba(59, 130, 246, 0.6);
+    }
+
+    .workflow-step-index {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(129, 140, 248, 0.9);
+      color: #1d4ed8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      margin-bottom: 6px;
+      background: #eff6ff;
+    }
+
+    .workflow-step-title {
+      font-size: 13px;
+      color: #111827;
+      margin-bottom: 4px;
+    }
+
+    /* ============ 办公环境 ============ */
+    .office {
+      background: #ffffff;
+      border-top: 1px solid rgba(229, 231, 235, 1);
+      border-bottom: 1px solid rgba(229, 231, 235, 1);
+    }
+
+    .office-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .office-item {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(209, 213, 219, 0.9);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .office-item img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .office-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px rgba(15, 23, 42, 0.12);
+    }
+
+    /* ============ FAQ ============ */
+    .faq {
+      background: #ffffff;
+      border-top: 1px solid rgba(229, 231, 235, 1);
+    }
+
+    .faq-list {
+      max-width: 880px;
+      margin: 0 auto;
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+
+    .faq-item + .faq-item {
+      margin-top: 10px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.4);
+      padding-top: 10px;
+    }
+
+    .faq-q {
+      color: #111827;
+      margin-bottom: 4px;
+    }
+
+    /* ============ 新闻资讯 ============ */
+    .news {
+      background: #f9fafb;
+      border-bottom: 1px solid rgba(229, 231, 235, 1);
+    }
+
+    .news-layout {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .news-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .news-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 10px 0;
+      border-bottom: 1px dashed rgba(148, 163, 184, 0.4);
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+
+    .news-meta {
+      font-size: 11px;
+      color: var(--text-sub);
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .news-title {
+      font-size: 14px;
+      color: #111827;
+    }
+
+    .news-title:hover {
+      color: var(--primary-soft);
+      transform: translateY(-1px);
+    }
+
+    .news-summary {
+      font-size: 12px;
+      color: var(--text-sub);
+      line-height: 1.8;
+    }
+
+    .news-highlight {
+      border-radius: 16px;
+      background: #ffffff;
+      border: 1px solid rgba(209, 213, 219, 0.9);
+      padding: 16px 16px 18px;
+      font-size: 12px;
+      color: var(--text-sub);
+      line-height: 1.8;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .news-highlight:hover {
+      transform: translateY(-4px) scale(1.01);
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.18);
+      border-color: rgba(59, 130, 246, 0.6);
+    }
+
+    .news-highlight-title {
+      font-size: 14px;
+      margin-bottom: 6px;
+      color: #111827;
+    }
+
+    .news-highlight-tag {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #2563eb;
+      margin-bottom: 6px;
+    }
+
+    /* ============ 联系我们 ============ */
+    .contact {
+      background: #ffffff;
+      border-top: 1px solid rgba(229, 231, 235, 1);
+      border-bottom: 1px solid rgba(229, 231, 235, 1);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .contact-info {
+      font-size: 13px;
+      color: var(--text-sub);
+      line-height: 1.9;
+    }
+
+    .contact-info h3 {
+      font-size: 15px;
+      margin: 12px 0 4px;
+      color: #111827;
+    }
+
+    .contact-list {
+      list-style: none;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+
+    .contact-list li {
+      margin-bottom: 4px;
+    }
+
+    .contact-form {
+      border-radius: 16px;
+      background: #ffffff;
+      border: 1px solid rgba(209, 213, 219, 0.9);
+      padding: 16px 16px 14px;
+      box-shadow: var(--shadow-soft);
+      font-size: 12px;
+    }
+
+    .form-row {
+      margin-bottom: 10px;
+    }
+
+    .form-row label {
+      display: block;
+      margin-bottom: 4px;
+      color: #4b5563;
+      font-size: 12px;
+    }
+
+    .form-row input,
+    .form-row textarea {
+      width: 100%;
+      border-radius: 9px;
+      border: 1px solid rgba(209, 213, 219, 1);
+      background: #ffffff;
+      padding: 7px 8px;
+      color: #111827;
+      font-size: 12px;
+      outline: none;
+    }
+
+    .form-row textarea {
+      min-height: 70px;
+      resize: vertical;
+    }
+
+    .form-row input:focus,
+    .form-row textarea:focus {
+      border-color: var(--primary-soft);
+      box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.5);
+    }
+
+    .form-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .form-tip {
+      font-size: 11px;
+      color: var(--text-sub);
+    }
+
+    .btn-submit {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #ffb400, #f97316);
+      color: #111827;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-submit:hover {
+      filter: brightness(1.08);
+    }
+
+    /* ============ 页脚 ============ */
+    .footer {
+      padding: 18px 0 24px;
+      background: #f9fafb;
+      font-size: 11px;
+      color: #6b7280;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: #9ca3af;
+    }
+
+    .footer-links a:hover {
+      color: #e5e7eb;
+    }
+
+    /* ============ 响应式适配 ============ */
+    @media (max-width: 900px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 46px;
+      }
+
+      .hero-right {
+        order: -1;
+      }
+
+      .about-grid,
+      .business-grid,
+      .news-layout,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .business-grid {
+        gap: 14px;
+      }
+
+      .container {
+        padding: 0 18px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .navbar-inner {
+        height: 60px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .nav-toggle {
+        display: flex;
+      }
+
+      .nav-menu-open .nav-links-mobile {
+        max-height: 260px;
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .nav-links-mobile {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 10px 0 14px;
+        overflow: hidden;
+        max-height: 0;
+        opacity: 0;
+        pointer-events: none;
+        transition: all 0.22s ease;
+      }
+
+      .nav-links-mobile a {
+        font-size: 13px;
+        color: var(--text-sub);
+      }
+
+      .hero-title {
+        font-size: 24px;
+      }
+
+      .hero {
+        padding-bottom: 40px;
+      }
+
+      .section {
+        padding: 40px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- 顶部导航 -->
+    <header class="navbar">
+      <div class="container" id="top">
+        <div class="navbar-inner">
+          <div class="logo-wrap">
+            <div class="logo-mark">
+              <img src="junhong-logo.svg" alt="JUNHONG LOGO" />
+            </div>
+            <div>
+              <div class="logo-text-main">无锡骏弘企业管理咨询有限公司</div>
+              <div class="logo-text-sub">PHARMA MARKETING & OTC DISTRIBUTION</div>
+            </div>
+          </div>
+          <nav class="nav-links">
+            <a href="#top" data-i18n="nav_home">首页</a>
+            <a href="#about" data-i18n="nav_about">关于我们</a>
+            <a href="#business" data-i18n="nav_products">产品中心</a>
+            <a href="#news" data-i18n="nav_news">新闻资讯</a>
+            <a href="#contact" data-i18n="nav_contact">联系我们</a>
+            <a class="nav-cta" href="#contact" data-i18n="nav_coop">渠道合作</a>
+            <div class="lang-switch">
+              <button class="active" data-lang="zh">中</button>
+              <span>|</span>
+              <button data-lang="en">EN</button>
+            </div>
+          </nav>
+          <div class="nav-toggle" id="navToggle" aria-label="切换导航菜单">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+        <nav class="nav-links-mobile" id="navMobile">
+          <a href="#about">关于我们</a>
+          <a href="#business">产品中心</a>
+          <a href="#news">新闻资讯</a>
+          <a href="#contact">联系我们</a>
+          <a href="#contact">渠道合作</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- 顶部 Hero 区域（参考 https://www.gaohegroup.com/ 结构风格） -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-inner">
+          <div class="hero-left">
+            <div class="hero-badge" data-i18n="hero_badge">
+              <span class="hero-badge-dot"></span>
+              江苏区域 · 外用皮肤用药代理 · 终端推广服务
+            </div>
+            <h1 class="hero-title">
+              <span data-i18n="hero_title_line1">聚焦皮肤外用药品类</span><br />
+              <span data-i18n="hero_title_line2">赋能江苏终端渠道精准上量</span>
+            </h1>
+            <p class="hero-subtitle" data-i18n="hero_subtitle">
+              无锡骏弘企业管理咨询有限公司专注江苏省内处方外用药与OTC产品的专业代理与学术推广，
+              目前重点布局甲硝唑凝胶、联苯苄唑溶液、阿达帕林凝胶、吡美莫司乳膏四大产品线，
+              通过合规推广、终端联动与数据驱动，为上游厂家和下游药店、医疗机构搭建高效桥梁。
+            </p>
+            <div class="hero-actions">
+              <button class="btn-primary" onclick="scrollToSection('business')">
+                查看核心产品
+              </button>
+              <button class="btn-ghost" onclick="scrollToSection('about')">
+                了解骏弘团队
+              </button>
+            </div>
+            <div class="hero-tags">
+              <span>江苏省独家/核心代理</span>
+              <span>药店与医院渠道覆盖</span>
+              <span>合规学术推广</span>
+              <span>以终端为中心的服务</span>
+            </div>
+          </div>
+
+          <div class="hero-right">
+            <div class="hero-visual-wrap">
+              <div class="hero-visual"></div>
+            </div>
+            <div class="hero-card">
+              <div class="hero-card-inner">
+                <div class="hero-card-header">
+                  <div class="hero-card-title">江苏市场核心数据</div>
+                  <div class="hero-card-label">截至 2025 年底</div>
+                </div>
+                <div class="hero-stats">
+                  <div>
+                    <div class="hero-stat-label">覆盖终端网点</div>
+                    <div class="hero-stat-value">
+                      2,000<span class="hero-stat-unit">+ 家</span>
+                    </div>
+                    <div class="hero-stat-tag">含连锁药店与基层医疗机构</div>
+                  </div>
+                  <div>
+                    <div class="hero-stat-label">江苏城市覆盖</div>
+                    <div class="hero-stat-value">
+                      13<span class="hero-stat-unit"> 个地市</span>
+                    </div>
+                    <div class="hero-stat-tag">聚焦重点皮肤外用药市场</div>
+                  </div>
+                  <div>
+                    <div class="hero-stat-label">聚焦产品数</div>
+                    <div class="hero-stat-value">
+                      4<span class="hero-stat-unit"> 个单品</span>
+                    </div>
+                    <div class="hero-stat-tag">长期深耕打造标杆品种</div>
+                  </div>
+                </div>
+                <div class="hero-timeline">
+                  <div class="hero-timeline-row">
+                    <div class="hero-timeline-year">2016</div>
+                    <div class="hero-timeline-text">
+                      核心团队开始深耕江苏市场，服务多家知名药企的区域推广与渠道管理项目。
+                    </div>
+                  </div>
+                  <div class="hero-timeline-row">
+                    <div class="hero-timeline-year">2023</div>
+                    <div class="hero-timeline-text">
+                      围绕皮肤外用药赛道，形成以四大核心品种为主的产品组合，持续提升终端动销与品牌认知。
+                    </div>
+                  </div>
+                </div>
+                <div class="hero-timeline">
+                  <div class="hero-timeline-badge">
+                    * 本页数据为示范文案，实际业务规模请以无锡骏弘最新资料为准，仅作网页结构参考。
+                  </div>
+                  <button class="hero-timeline-btn" onclick="scrollToSection('contact')">
+                    获取定制化方案
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 骏弘亮点 -->
+    <section class="section highlights">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">WHY JUNHONG</div>
+          <h2 class="section-title">为什么选择骏弘作为江苏区域合作伙伴</h2>
+          <p class="section-desc">
+            借鉴 Stripe、Apple 等头部网站的“价值主张+优势卡片”设计方式，这一板块用简洁的三张卡片，
+            展示骏弘在渠道深度、品类聚焦和执行能力上的核心差异化。
+          </p>
+        </div>
+        <div class="highlights-grid">
+          <article class="highlight-card">
+            <div class="highlight-tag">渠道深耕</div>
+            <h3 class="highlight-title">覆盖多层级终端网络</h3>
+            <p>
+              聚焦江苏省内连锁药店、单体药房与基层医疗机构，根据城市级别与客群特征，制定差异化铺货与活动策略，
+              兼顾品牌露出和终端动销效率。
+            </p>
+          </article>
+          <article class="highlight-card">
+            <div class="highlight-tag">品类聚焦</div>
+            <h3 class="highlight-title">专注外用皮肤用药赛道</h3>
+            <p>
+              四个核心单品均围绕皮肤感染、真菌性皮肤病、痤疮与湿疹等高发疾病场景，
+              便于在终端做组合陈列与联合推荐，提升类目心智。
+            </p>
+          </article>
+          <article class="highlight-card">
+            <div class="highlight-tag">执行落地</div>
+            <h3 class="highlight-title">从培训到数据复盘的闭环服务</h3>
+            <p>
+              结合产品培训、终端物料投放及销售数据反馈，帮助厂家和终端实时调整策略，
+              保障每一次活动都有清晰目标与可量化结果。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 关于我们 -->
+    <section id="about" class="section about">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow" data-i18n="about_eyebrow">ABOUT US</div>
+          <h2 class="section-title" data-i18n="about_title">关于无锡骏弘企业管理咨询有限公司</h2>
+          <p class="section-desc">
+            无锡骏弘企业管理咨询有限公司是一家专注于医药产品区域推广与渠道建设的专业服务型公司，
+            目前聚焦江苏省内处方外用药与OTC品种的代理销售与合规学术推广。
+          </p>
+        </div>
+        <div class="about-grid">
+          <div class="about-text">
+            <p>
+              骏弘团队长期深耕江苏医药市场，熟悉区域内连锁药店、单体药房及基层医疗机构的渠道特点，
+              能够根据不同城市和终端类型制定差异化的推广策略，确保产品在省内快速铺市和持续动销。
+            </p>
+            <p>
+              目前公司重点代理四个外用皮肤用药品种：甲硝唑凝胶、联苯苄唑溶液、阿达帕林凝胶及吡美莫司乳膏，
+              覆盖皮肤感染、真菌性皮肤病、痤疮及湿疹/特应性皮炎等常见疾病领域，
+              以循证证据和规范用药信息为基础，配合终端培训和患者宣教，帮助产品在终端建立清晰定位。
+            </p>
+            <p>
+              在合规前提下，骏弘坚持“透明合作、长期主义”的原则，与上游药企共同制定区域策略，
+              并为终端伙伴提供政策解读、营销物料及数据反馈，形成“厂家—骏弘—终端—患者”的闭环服务体系。
+            </p>
+            <div class="about-keywords">
+              <span>江苏市场深耕</span>
+              <span>OTC &amp; Rx 外用药</span>
+              <span>学术推广</span>
+              <span>终端动销</span>
+              <span>合规运营</span>
+              <span>长期合作</span>
+            </div>
+          </div>
+          <div class="about-facts">
+            <div class="about-card">
+              <div class="about-card-label">区域聚焦</div>
+              <div class="about-card-value">江苏省</div>
+              <div>
+                以无锡为中心，辐射南京、苏州、常州等全省主要城市，逐步下沉至县区终端。
+              </div>
+            </div>
+            <div class="about-card">
+              <div class="about-card-label">产品布局</div>
+              <div class="about-card-value">4 个核心单品</div>
+              <div>
+                围绕皮肤科常见疾病治疗需求，打造结构清晰的外用药产品组合。
+              </div>
+            </div>
+            <div class="about-card">
+              <div class="about-card-label">服务对象</div>
+              <div class="about-card-value">厂家 &amp; 终端</div>
+              <div>
+                同时服务于上游制药企业与下游连锁药店、医疗机构，提供一体化解决方案。
+              </div>
+            </div>
+            <div class="about-card">
+              <div class="about-card-label">合作理念</div>
+              <div class="about-card-value">携手共赢</div>
+              <div>
+                用专业和执行力赢得合作伙伴信任，在合规框架内实现各方价值最大化。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 核心业务 -->
+    <section id="business" class="section business">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow" data-i18n="product_eyebrow">PRODUCT CENTER</div>
+          <h2 class="section-title" data-i18n="product_title">核心产品一览</h2>
+          <p class="section-desc">
+            目前无锡骏弘重点代理四个外用特色品种，以下介绍基于公开药品说明书整理，仅作产品信息展示，
+            具体适应症、用法用量及注意事项请以随附说明书为准，并遵医嘱或药师指导合理使用。
+          </p>
+        </div>
+        <div class="business-grid">
+          <article class="business-card">
+            <div class="product-media">
+              <img src="product1.jpg" alt="甲硝唑凝胶产品图片" />
+            </div>
+            <div class="business-tag">甲硝唑凝胶</div>
+            <h3 class="business-title">甲硝唑凝胶（外用）</h3>
+            <p class="business-desc">
+              甲硝唑是一种具有抗厌氧菌作用的药物，外用凝胶剂型常用于某些由厌氧菌相关的皮肤局部感染，
+              通过降低局部病原菌负荷，改善红肿、渗出等不适症状。局部给药可有效减少全身暴露及相关不良反应风险。
+            </p>
+            <div class="business-meta">
+              <span>提示：如有持续或反复皮肤不适，请及时就医，由医生综合判断用药方案。</span>
+              <span class="business-pill">信息来源：甲硝唑凝胶说明书公开资料</span>
+            </div>
+          </article>
+
+          <article class="business-card">
+            <div class="product-media">
+              <img src="product2.jpg" alt="联苯苄唑溶液产品图片" />
+            </div>
+            <div class="business-tag">联苯苄唑溶液</div>
+            <h3 class="business-title">联苯苄唑溶液（外用）</h3>
+            <p class="business-desc">
+              联苯苄唑为咪唑类广谱抗真菌药，外用溶液剂常用于治疗体癣、股癣、手足癣、花斑癣等皮肤真菌感染，
+              通过抑制真菌细胞膜合成，阻止真菌生长和繁殖。一般每日外用 1 次或遵医嘱，坚持足疗程有助于降低复发率。
+            </p>
+            <div class="business-meta">
+              <span>提示：避免接触眼睛及黏膜，皮损破溃明显或大面积使用前应咨询医生或药师。</span>
+              <span class="business-pill">信息来源：联苯苄唑外用制剂说明书</span>
+            </div>
+          </article>
+
+          <article class="business-card">
+            <div class="product-media">
+              <img src="product3.jpg" alt="吡美莫司乳膏产品图片" />
+            </div>
+            <div class="business-tag">阿达帕林凝胶</div>
+            <h3 class="business-title">阿达帕林凝胶（外用）</h3>
+            <p class="business-desc">
+              阿达帕林属于第三代外用维A酸类药物，常用于治疗以粉刺和丘疹为主的轻中度寻常痤疮，
+              通过调节角化过程、减少毛囊皮脂腺口堵塞并抑制炎症反应，从而改善痤疮皮损。
+              初期使用可能出现轻度刺激或短暂加重，应在医生或药师指导下规范用药。
+            </p>
+            <div class="business-meta">
+              <span>提示：外用期间注意防晒，避免与其他刺激性护肤品或药物同时用于同一部位。</span>
+              <span class="business-pill">信息来源：阿达帕林凝胶说明书与皮肤科共识</span>
+            </div>
+          </article>
+
+          <article class="business-card">
+            <div class="product-media">
+              <img src="product4.jpg" alt="阿达帕林凝胶产品图片" />
+            </div>
+            <div class="business-tag">吡美莫司乳膏</div>
+            <h3 class="business-title">吡美莫司乳膏（外用）</h3>
+            <p class="business-desc">
+              吡美莫司是一种局部免疫调节剂，常用于治疗轻中度特应性皮炎（湿疹）等炎症性皮肤病，
+              通过选择性作用于T细胞和肥大细胞，减少炎症介质释放，从而缓解红斑、瘙痒等症状。
+              适用于不能耐受或不宜长期使用外用糖皮质激素的人群，由医生评估后决定是否使用。
+            </p>
+            <div class="business-meta">
+              <span>提示：使用期间应避免强烈日晒，对免疫功能异常或皮肤感染患者需慎用并遵医嘱。</span>
+              <span class="business-pill">信息来源：吡美莫司乳膏说明书及相关指南</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 合作流程 -->
+    <section class="section workflow">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">COOPERATION</div>
+          <h2 class="section-title">与骏弘合作的大致流程</h2>
+          <p class="section-desc">
+            结合优秀 B2B 网站常见的“流程时间线”设计，这一部分概括了从初步沟通到项目落地的关键节点，
+            便于潜在合作方快速了解推进路径。
+          </p>
+        </div>
+        <div class="workflow-steps">
+          <div class="workflow-step">
+            <div class="workflow-step-index">01</div>
+            <div class="workflow-step-title">初步沟通与资料互换</div>
+            <p>
+              双方介绍产品线与区域规划，交换基础资料，初步评估在江苏市场的匹配度及合作边界。
+            </p>
+          </div>
+          <div class="workflow-step">
+            <div class="workflow-step-index">02</div>
+            <div class="workflow-step-title">市场与渠道方案讨论</div>
+            <p>
+              结合目标客群和终端结构，共同梳理铺货节奏、价格体系、推广策略及合规要求。
+            </p>
+          </div>
+          <div class="workflow-step">
+            <div class="workflow-step-index">03</div>
+            <div class="workflow-step-title">签署合作协议并启动执行</div>
+            <p>
+              明确双方权责与考核指标，完成授权后按既定计划推进铺货、培训与活动。
+            </p>
+          </div>
+          <div class="workflow-step">
+            <div class="workflow-step-index">04</div>
+            <div class="workflow-step-title">数据复盘与长期优化</div>
+            <p>
+              通过销售与活动数据复盘，不断优化资源投入与产品组合，实现稳定、长期的市场表现。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 办公环境 -->
+    <section class="section office">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">OFFICE</div>
+          <h2 class="section-title">办公环境一览</h2>
+          <p class="section-desc">
+            下方为无锡骏弘日常办公环境的实景照片，帮助合作伙伴和求职者更直观地感受团队氛围与工作状态。
+          </p>
+        </div>
+        <div class="office-grid">
+          <div class="office-item">
+            <img src="办公1.jpg" alt="办公环境 1" />
+          </div>
+          <div class="office-item">
+            <img src="办公2.jpg" alt="办公环境 2" />
+          </div>
+          <div class="office-item">
+            <img src="办公3.jpg" alt="办公环境 3" />
+          </div>
+          <div class="office-item">
+            <img src="办公4.jpg" alt="办公环境 4" />
+          </div>
+          <div class="office-item">
+            <img src="办公5.jpg" alt="办公环境 5" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 常见问题 -->
+    <section class="section faq">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">FAQ</div>
+          <h2 class="section-title">常见问题</h2>
+          <p class="section-desc">
+            参考许多头部 SaaS 与企业站点的做法，这里以问答形式回应潜在合作方和终端最关心的几个问题，
+            你后续可以根据真实情况进行调整和补充。
+          </p>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <div class="faq-q">Q：目前骏弘在江苏的合作范围仅限这四个产品吗？</div>
+            <div class="faq-a">
+              A：当前页面仅展示四个重点外用皮肤用药品种，未来会根据市场需求及合作进展逐步优化和扩展产品组合，
+              具体以双方正式签署的合作协议为准。
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">Q：如果我是连锁药店/单体药房，如何对接合作？</div>
+            <div class="faq-a">
+              A：可以通过“联系我们”板块的电话或邮箱与骏弘团队取得联系，简要说明门店规模及所在城市，
+              由对应区域同事安排后续沟通与产品介绍。
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">Q：页面上的产品信息是否等同于用药指导？</div>
+            <div class="faq-a">
+              A：否。页面介绍仅基于公开说明书做的简要信息展示，不能替代专业医疗建议。
+              任何用药决策都应以随附说明书为准，并在医生或药师指导下进行。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 新闻资讯 -->
+    <section id="news" class="section news">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">NEWS &amp; UPDATES</div>
+          <h2 class="section-title">骏弘动态与市场观察</h2>
+          <p class="section-desc">
+            展示无锡骏弘在江苏区域的渠道动态、终端培训与市场观察，帮助合作伙伴了解公司进展与行业趋势。
+          </p>
+        </div>
+        <div class="news-layout">
+          <div class="news-list">
+            <article class="news-item">
+              <div class="news-meta">
+                <span>2025-10-18</span>
+                <span>渠道动态</span>
+              </div>
+              <a href="javascript:void(0)" class="news-title">
+                无锡骏弘完成江苏重点连锁药店四大产品首轮铺货
+              </a>
+              <p class="news-summary">
+                通过与多家省内连锁药店总部协同规划陈列和培训节奏，甲硝唑凝胶、联苯苄唑溶液、
+                阿达帕林凝胶及吡美莫司乳膏在核心门店完成首轮铺货和上架展示，为后续学术推广与消费者教育打下基础。
+              </p>
+            </article>
+
+            <article class="news-item">
+              <div class="news-meta">
+                <span>2025-07-05</span>
+                <span>学术活动</span>
+              </div>
+              <a href="javascript:void(0)" class="news-title">
+                聚焦皮肤常见疾病的合理用药分享会
+              </a>
+              <p class="news-summary">
+                骏弘联合多家基层医疗机构与连锁药店，围绕皮肤真菌感染、痤疮及特应性皮炎等常见疾病，
+                邀请临床医生与药师分享规范诊疗路径和用药注意事项，帮助终端提升专业服务能力。
+              </p>
+            </article>
+
+            <article class="news-item">
+              <div class="news-meta">
+                <span>2025-04-22</span>
+                <span>终端培训</span>
+              </div>
+              <a href="javascript:void(0)" class="news-title">
+                江苏多地开展甲硝唑凝胶与联苯苄唑溶液产品知识培训
+              </a>
+              <p class="news-summary">
+                针对一线导购与药师，系统介绍产品成分、机制、适应症及用药提醒，并强调“阅读说明书、遵医嘱用药”的合规要求，
+                让一线人员在解答顾客问题时更有依据、更具专业度。
+              </p>
+            </article>
+          </div>
+          <aside class="news-highlight">
+            <div class="news-highlight-tag">MARKET VIEW</div>
+            <h3 class="news-highlight-title">从单品代理到品类运营：江苏外用药市场的机会</h3>
+            <p>
+              随着居民对皮肤健康和私密健康关注度提升，外用药品类在终端的陈列和咨询频率持续走高。
+              江苏作为医药消费大省，连锁药店集中度高，为专业化运营单品与细分品类提供了良好基础。
+            </p>
+            <p>
+              对区域代理商而言，仅仅完成铺货已不能满足厂家和终端的期待，
+              需要在患者教育、终端动销方案、数据反馈等方面持续投入，以实现长期、稳定、可预期的增长。
+            </p>
+            <p>
+              无锡骏弘将结合自身在江苏市场的渠道沉淀和团队经验，协同上游药企与下游终端伙伴，
+              在合规框架内探索更多精细化运营的实践路径。
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 联系我们 -->
+    <section id="contact" class="section contact">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">CONTACT</div>
+          <h2 class="section-title">联系我们 · 渠道合作</h2>
+          <p class="section-desc">
+            欢迎上游制药企业、连锁药店及医疗机构与我们沟通合作。你也可以通过下方表单留言，我们会尽快与您联系。
+          </p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-info">
+            <h3>办公地址</h3>
+            <p>
+              江苏省无锡市<br />
+            </p>
+            <h3>联系方式</h3>
+            <ul class="contact-list">
+              <li>电话：+86 (510) 0000 0000</li>
+              <li>邮箱：info@junhong-health.com</li>
+              <li>商务合作：bd@junhong-health.com</li>
+            </ul>
+            <h3>合作方向</h3>
+            <p>
+              欢迎上游制药企业、江苏省内连锁药店及医疗机构，就四大外用特色品种的区域推广、
+              渠道建设与终端活动等方向开展洽谈合作。实际合作方式与条款以双方签署的正式协议为准。
+            </p>
+          </div>
+          <div class="contact-form">
+            <div class="form-row">
+              <label for="name">姓名 / 机构名称</label>
+              <input id="name" type="text" placeholder="请填写您的姓名或机构全称" />
+            </div>
+            <div class="form-row">
+              <label for="email">邮箱</label>
+              <input id="email" type="email" placeholder="用于接收资料与回复" />
+            </div>
+            <div class="form-row">
+              <label for="message">需求或合作方向</label>
+              <textarea id="message" placeholder="请简要描述您的合作意向或项目情况"></textarea>
+            </div>
+            <div class="form-footer">
+              <div class="form-tip">
+                我们将对您的信息进行妥善处理，仅用于本次沟通目的。
+              </div>
+              <button class="btn-submit" type="button" onclick="alert('当前表单暂未接入后台系统，请通过电话/邮箱联系我们。')">
+                提交意向
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-inner">
+          <div>
+            © 2026 无锡骏弘企业管理咨询有限公司
+            <span> | 产品信息仅供参考，具体以药品说明书及医务人员/药师指导为准。</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // 简单滚动函数
+    function scrollToSection(id) {
+      var el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    // 简单中英文切换（导航和首屏/部分标题）
+    (function () {
+      var translations = {
+        zh: {
+          nav_home: "首页",
+          nav_about: "关于我们",
+          nav_products: "产品中心",
+          nav_news: "新闻资讯",
+          nav_contact: "联系我们",
+          nav_coop: "渠道合作",
+          hero_badge: "江苏区域 · 外用皮肤用药代理 · 终端推广服务",
+          hero_title_line1: "聚焦皮肤外用药品类",
+          hero_title_line2: "赋能江苏终端渠道精准上量",
+          hero_subtitle:
+            "无锡骏弘企业管理咨询有限公司专注江苏省内处方外用药与OTC产品的专业代理与学术推广，目前重点布局甲硝唑凝胶、联苯苄唑溶液、阿达帕林凝胶、吡美莫司乳膏四大产品线，通过合规推广、终端联动与数据驱动，为上游厂家和下游药店、医疗机构搭建高效桥梁。",
+          about_eyebrow: "ABOUT US",
+          about_title: "关于无锡骏弘企业管理咨询有限公司",
+          product_eyebrow: "PRODUCT CENTER",
+          product_title: "核心产品一览"
+        },
+        en: {
+          nav_home: "Home",
+          nav_about: "About Us",
+          nav_products: "Products",
+          nav_news: "News",
+          nav_contact: "Contact",
+          nav_coop: "Partnerships",
+          hero_badge:
+            "Jiangsu · Topical dermatology products distribution · Terminal promotion",
+          hero_title_line1: "Focused topical dermatology portfolio",
+          hero_title_line2: "Empowering channels across Jiangsu Province",
+          hero_subtitle:
+            "Wuxi Junhong Consulting focuses on distribution and medical promotion of topical and OTC products in Jiangsu. We currently concentrate on four key SKUs – Metronidazole Gel, Bifonazole Solution, Adapalene Gel and Pimecrolimus Cream – building an efficient bridge between manufacturers, pharmacies and medical institutions.",
+          about_eyebrow: "ABOUT US",
+          about_title: "About Wuxi Junhong Consulting Co., Ltd.",
+          product_eyebrow: "PRODUCT CENTER",
+          product_title: "Core Product Portfolio"
+        }
+      };
+
+      function switchLang(lang) {
+        var dict = translations[lang];
+        if (!dict) return;
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          var key = el.getAttribute("data-i18n");
+          if (dict[key]) {
+            el.textContent = dict[key];
+          }
+        });
+        document
+          .querySelectorAll(".lang-switch button")
+          .forEach(function (btn) {
+            btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+          });
+      }
+
+      document
+        .querySelectorAll(".lang-switch button")
+        .forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var lang = btn.getAttribute("data-lang");
+            switchLang(lang);
+          });
+        });
+    })();
+
+    // 导航条：下滑隐藏，上滑显示（增强动态体验）
+    (function () {
+      var lastScrollY = window.scrollY || window.pageYOffset;
+      var navbar = document.querySelector(".navbar");
+      if (!navbar) return;
+
+      window.addEventListener("scroll", function () {
+        var currentY = window.scrollY || window.pageYOffset;
+        if (currentY > lastScrollY && currentY > 80) {
+          // 向下滚动并且离开顶部一定距离 -> 隐藏
+          navbar.classList.add("navbar-hidden");
+        } else {
+          // 向上滚动或回到顶部 -> 显示
+          navbar.classList.remove("navbar-hidden");
+        }
+        lastScrollY = currentY;
+      });
+    })();
+
+    // 移动端导航菜单切换
+    (function () {
+      var navToggle = document.getElementById("navToggle");
+      var navMobile = document.getElementById("navMobile");
+      if (!navToggle || !navMobile) return;
+
+      navToggle.addEventListener("click", function () {
+        document.body.classList.toggle("nav-menu-open");
+      });
+
+      // 点击移动端菜单后自动收起
+      navMobile.addEventListener("click", function (e) {
+        if (e.target.tagName.toLowerCase() === "a") {
+          document.body.classList.remove("nav-menu-open");
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
+
+
